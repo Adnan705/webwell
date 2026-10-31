@@ -749,10 +749,10 @@ async function mountChat(rootEl) {
       '<button class="link-coral" id="' + uid + 'go">Open settings →</button></div>') +
     '<div class="chat-log" id="' + uid + 'log"></div>' +
     '<div class="chat-suggest">' +
-    ['When am I most distracted?', 'How was my week?', 'What should I cut down on?'].map(q =>
+    ['How do I block a website?', 'When am I most distracted?', 'How was my week?', 'What can WebWell Plus do?'].map(q =>
       '<button class="fchip" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') +
     '</div>' +
-    '<div class="chat-input-row"><input id="' + uid + 'in" type="text" placeholder="Ask about your habits…" autocomplete="off" maxlength="300">' +
+    '<div class="chat-input-row"><input id="' + uid + 'in" type="text" placeholder="Ask about your habits or how to use WebWell…" autocomplete="off" maxlength="300">' +
     '<button class="btn" id="' + uid + 'send">Send</button></div>';
 
   const log = document.getElementById(uid + 'log');
@@ -765,7 +765,7 @@ async function mountChat(rootEl) {
     log.scrollTop = log.scrollHeight;
   };
   hist.forEach(m => pushMsg(m.role, m.text));
-  if (!hist.length) pushMsg('ai', 'Hey! I can see your browsing stats. Try asking "when do I lose focus?" or "how was my week?"');
+  if (!hist.length) pushMsg('ai', 'Hey! Ask me how to use WebWell, like "how do I block a website?", or about your own habits, like "when do I lose focus?".');
 
   const goBtn = document.getElementById(uid + 'go');
   if (goBtn) goBtn.addEventListener('click', () => { closeAiDrawer(); showView('settings'); });
@@ -787,7 +787,7 @@ async function mountChat(rootEl) {
       const rr = await storeGet(['days', 'categories', 'aiChat']);
       const summary = buildDataSummary(rr.days || {}, rr.categories || {});
       const history = Array.isArray(rr.aiChat) ? rr.aiChat.slice(-6) : [];
-      const reply = await aiGenerate(buildAskPrompt(summary, history, q), 600);
+      const reply = await aiGenerate(buildAskPrompt(summary, history, q, { plus: await plusActive() }), 700);
       typing.remove();
       pushMsg('ai', reply);
       const updated = (Array.isArray(rr.aiChat) ? rr.aiChat : [])
@@ -812,7 +812,7 @@ async function mountChat(rootEl) {
 async function renderAsk() {
   const el = document.getElementById('view-ask');
   el.innerHTML = '<div class="card ask-card"><h3>Ask WebWell</h3>' +
-    '<p class="ask-sub">Ask anything about your browsing. The AI only ever sees a short summary of your stats — nothing else leaves this device.</p>' +
+    '<p class="ask-sub">Ask how to use WebWell, or ask about your own browsing. Only your question, a short summary of your stats and the WebWell help guide are sent to Google, and only when you ask.</p>' +
     '<div id="askMount"></div></div>';
   await mountChat(document.getElementById('askMount'));
 }

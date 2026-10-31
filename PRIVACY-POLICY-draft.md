@@ -1,6 +1,6 @@
 # WebWell: Privacy Policy (plain-text copy)
 
-_Last updated: 2026-10-30. Applies to WebWell 1.9.0 and the website webwell.app. The published version is https://webwell.app/privacy; if the two differ, the website is the one that counts._
+_Last updated: 2026-10-30. Applies to WebWell 1.9.1 and the website webwell.app. The published version is https://webwell.app/privacy; if the two differ, the website is the one that counts._
 
 ## Who makes WebWell
 WebWell is a free, open-source browser extension for Google Chrome and Brave, made by Adnan Khan, an independent developer. It is not run by a company and it has no servers that receive your browsing data. The source code is public: https://github.com/Adnan705/webwell
@@ -16,7 +16,7 @@ WebWell is a calm new tab with a focus timer, music, site blocking and private s
 - Site icons come from your browser's own icon cache. The fonts are bundled with the extension.
 
 ## Features that use the network (only when you use them)
-- **Ask WebWell (AI chat, optional):** only works with your own Gemini API key. When you ask a question, your question and a short summary of your statistics are sent to Google's Gemini API. Nothing is sent at any other time. Your key is stored only in your browser.
+- **Ask WebWell (AI chat, optional):** only works with your own Gemini API key. When you ask a question, your question, a short summary of your statistics and WebWell's built-in help text (the same for everyone) are sent to Google's Gemini API. Nothing is sent at any other time. Your key is stored only in your browser.
 - **AI weekly coach (WebWell Plus, optional):** only works with your own Google AI key. When you press the button, a short summary of your own numbers is sent to Google. Nothing is sent at any other time.
 - **Lofi radio:** streams music from SomaFM when you press play.
 - **SoundCloud:** searches and plays tracks from SoundCloud when you use that tab.

@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.9.0-coral" alt="version">
+  <img src="https://img.shields.io/badge/version-1.9.1-coral" alt="version">
   <img src="https://img.shields.io/badge/privacy-100%25%20local-brightgreen" alt="privacy">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="license">
   <img src="https://img.shields.io/badge/browser-Brave%20%7C%20Chrome-orange" alt="browser">

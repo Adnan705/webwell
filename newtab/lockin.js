@@ -21,11 +21,11 @@
   const plusReady = new Promise(resolve => {
     try {
       const css = document.createElement('link');
-      css.rel = 'stylesheet'; css.href = 'plus-focus.css?v=1.9.0';
+      css.rel = 'stylesheet'; css.href = 'plus-focus.css?v=1.9.1';
       document.head.append(css);
       if (typeof presetsList === 'function') return resolve();
       const s = document.createElement('script');
-      s.src = '../lib/plus-focus.js?v=1.9.0';
+      s.src = '../lib/plus-focus.js?v=1.9.1';
       s.onload = () => resolve(); s.onerror = () => resolve();
       document.head.append(s);
     } catch (e) { resolve(); }

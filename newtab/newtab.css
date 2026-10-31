@@ -923,6 +923,22 @@ html[data-accent] .lk-stage.is-break .lk-phase::before, html[data-accent] .lk-do
 html[data-accent] .task-progress i { background: linear-gradient(90deg, var(--acc), var(--acc-soft)); }
 html[data-accent] .mix-panel input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--acc) var(--v, 0%), rgba(255,255,255,.16) var(--v, 0%)); }
 html[data-accent] .mix-chip.on { background: color-mix(in srgb, var(--acc) 26%, transparent); }
+/* The everyday new tab, so picking an accent visibly changes the page right away. */
+html[data-accent] .mp-play { background: var(--acc); color: #fff; }
+html[data-accent] .mp-play:hover { background: var(--acc-hover); }
+html[data-accent] .focus-btn { background: color-mix(in srgb, var(--acc) 40%, rgba(255,255,255,.08)); border-color: color-mix(in srgb, var(--acc) 85%, rgba(255,255,255,.2)); }
+html[data-accent] .focus-btn:hover { background: color-mix(in srgb, var(--acc) 58%, rgba(255,255,255,.08)); border-color: var(--acc-soft); }
+html[data-accent] .focus-btn svg { color: #fff; }
+html[data-accent] .focus-ask input { caret-color: var(--acc-soft); border-color: color-mix(in srgb, var(--acc) 80%, rgba(255,255,255,.3)); }
+html[data-accent] .focus-ask input:focus { border-color: var(--acc-soft); }
+html[data-accent] .focus-field:focus-within .focus-hint, html[data-accent] .focus-field input:not(:placeholder-shown) + .focus-hint { color: var(--acc-soft); }
+html[data-accent] .focus-go { background: var(--acc); color: #fff; }
+html[data-accent] .focus-go:hover { background: var(--acc-hover); }
+html[data-accent] .tasks-toggle svg, html[data-accent] .tasks-toggle .task-count { color: var(--acc-soft); }
+html[data-accent] .web-search:focus-within { border-color: var(--acc-soft); }
+html[data-accent] .look-chip.on { background: var(--acc); border-color: var(--acc); color: #fff; }
+html[data-accent] .look-pal.on { box-shadow: 0 0 0 2px rgba(20,22,34,.9), 0 0 0 4px var(--acc-soft); }
+html[data-accent] .bm-add:hover { border-color: var(--acc-soft); color: var(--acc-soft); }
 
 /* Plus clock styles (html[data-clock], set by themes.js / boot.js) */
 html[data-clock="large"] .clock { font-size: clamp(96px, 16vw, 196px); font-weight: 200; letter-spacing: -.04em; }
